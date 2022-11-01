@@ -6,6 +6,10 @@ The NASA Independent Verification and Validation (IV&V) Independent Test Capabil
 
 NOS3 is an open-source, software only test bed for small satellites available via the NASA Open Source Agreement. It is a collection of Linux executables and libraries. Current simulations are based on commercial off the shelf (COTS) hardware that were developed to support the STF-1 CubeSat. It is intended to easily interface with flight software developed using the NASA Core Flight System (cFS).
 
+# Documentation
+[Architecture](https://github.com/nasa/nos3/wiki/NOS3-Architecture)
+[NOS Engine](https://github.com/nasa/nos3/wiki/NOS-Engine)
+
 # Components
 
 NOS3 is comprised of a number of components.  These components are listed in the following table:
@@ -21,6 +25,3 @@ cFS | NASA Core Flight Software (cFS) is an open source Fight Software used as t
 COSMOS | COSMOS is open source ground system software developed by Ball Aerospace which is used to provide command and control of the flight software.
 AIT | AIT is a light weight open source ground system developed by JPL that provides command and control to the flight software.
 OIPP | Orbit , Inview, and Power Planning (OIPP) is an ITC developed planning tool which can use current two line element (TLE) sets from the internet or a TLE file to project satellite to ground station inview times and satellite eclipse and sunlight times.
-
-# Documentation
-[Architecture](https://github.com/nasa/nos3/wiki/NOS3-Architecture)
