@@ -1,0 +1,1 @@
+To get started with NOS3, a NOS3 user needs to install Oracle VirtualBox and Vagrant on their host computer.
