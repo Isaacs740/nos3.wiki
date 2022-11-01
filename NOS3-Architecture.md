@@ -1,1 +1,1 @@
-To get started with NOS3, a NOS3 user needs to install Oracle VirtualBox and Vagrant on their host computer.
+To get started with NOS3, a NOS3 user needs to install Oracle VirtualBox and Vagrant on their host computer.  Both of these software packages are open source and can be run on various operating systems, including Microsoft Windows, Apple OS X, and Linux.
