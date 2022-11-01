@@ -18,3 +18,5 @@ Simulated Hardware Components | A collection of simulated hardware components wh
 cFS | NASA Core Flight Software (cFS) is an open source Fight Software used as the base system which STF-1 flight software is developed on.
 COSMOS | COSMOS is open source ground system software developed by Ball Aerospace which is used to provide command and control of the flight software.
 AIT | AIT is a light weight open source ground system developed by JPL that provides command and control to the flight software.
+OIPP | Orbit , Inview, and Power Planning (OIPP) is an ITC developed planning tool which can use current two line element (TLE) sets from the internet or a TLE file to project satellite to ground station inview times and satellite eclipse and sunlight times.
+
