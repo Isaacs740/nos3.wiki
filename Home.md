@@ -7,8 +7,8 @@ The NASA Independent Verification and Validation (IV&V) Independent Test Capabil
 NOS3 is an open-source, software only test bed for small satellites available via the NASA Open Source Agreement. It is a collection of Linux executables and libraries. Current simulations are based on commercial off the shelf (COTS) hardware that were developed to support the STF-1 CubeSat. It is intended to easily interface with flight software developed using the NASA Core Flight System (cFS).
 
 # Documentation
-*[Architecture](https://github.com/nasa/nos3/wiki/NOS3-Architecture)
-*[NOS Engine](https://github.com/nasa/nos3/wiki/NOS-Engine)
+* [Architecture](https://github.com/nasa/nos3/wiki/NOS3-Architecture)
+* [NOS Engine](https://github.com/nasa/nos3/wiki/NOS-Engine)
 
 # Components
 
