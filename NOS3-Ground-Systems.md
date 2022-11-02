@@ -2,7 +2,7 @@ NOS3 supports two ground systems out of the box - COSMOS and AIT.
 
 # COSMOS
 
-COSMOS is an open source ground system provided via Ball Aerospace ([COSMOS](https://ballaerospace.github.io/cosmos-website/)) and is included with NOS3 to provide an alternate ground station for the simulated spacecraft. COSMOS is installed in its default directory and run from gsw/cosmos.  The COSMOS interface is pictured below.
+COSMOS is an open source ground system provided via Ball Aerospace ([COSMOS](https://ballaerospace.github.io/cosmos-website/)) and is included with NOS3 to provide a ground station for the simulated spacecraft. COSMOS is installed in its default directory and run from gsw/cosmos.  The COSMOS interface is pictured below.
 
 ![COSMOS Display](https://raw.githubusercontent.com/wiki/nasa/nos3/img/COSMOS-Display.png)
 
