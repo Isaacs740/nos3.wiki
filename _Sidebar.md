@@ -3,3 +3,4 @@
 3.  [NOS Engine](https://github.com/nasa/nos3/wiki/NOS-Engine)
 4.  [NOS3 Ground Systems](https://github.com/nasa/nos3/wiki/NOS3-Ground-Systems)
 5.  [NOS3 Install, Build, Run](https://github.com/nasa/nos3/wiki/NOS3-Install,-Build,-Run-Quick-Start)
+6.  [NOS3 Components, Repository and Directory Structure](https://github.com/nasa/nos3/wiki/NOS3-Components,-Repository-and-Directory-Structure)
