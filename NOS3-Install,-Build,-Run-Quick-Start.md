@@ -17,7 +17,7 @@ On the host computer:
 9.  Vagrant will automatically load the virtual machine to Virtual Box, and it will be ready for use
 10. Login to the **_nos3_** user using the password **_nos3123!_** and get to work!  (If needed, the **_vagrant_** user has password **_vagrant_**)
 
-![NOS3 Running](https://raw.githubusercontent.com/wiki/nasa/nos3/img/NOS3-Running.png)
+![NOS3 Desktop](https://raw.githubusercontent.com/wiki/nasa/nos3/img/NOS3-Desktop.png)
 
 ## Building NOS3
 
