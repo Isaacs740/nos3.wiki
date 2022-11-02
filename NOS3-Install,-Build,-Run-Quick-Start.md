@@ -33,17 +33,47 @@ Log in to the NOS3 VM, username / password : `nos3` / `nos3123!`
         3.  Check `Auto-mount` and `Make Permanent`
         4.  Reboot the VM
 2.  Build the NOS3 software
-    1.  Navigate to the nos3 shared folder after the VM reboot above
+    1.  In a terminal, navigate to the nos3 shared folder after the VM reboot above
     2.  Run `make`
 
 ## Running NOS3
 
 In the NOS3 VM:
 
-1.  Navigate to the nos3 shared folder (created by Vagrant at `/home/nos3/Desktop/github-nos3` or created by you using the instructions above)
+1.  In a terminal, navigate to the nos3 shared folder (created by Vagrant at `/home/nos3/Desktop/github-nos3` or created by you using the instructions above)
 2.  Run `make launch` in the nos3 directory from the terminal
 ![NOS3 Running](https://raw.githubusercontent.com/wiki/nasa/nos3/img/NOS3-Running.png)
 3.  To exit the simulation, run `make stop` in the nos3 directory from the terminal
 4.  To rebuild NOS3 from the repository baseline, first run `make clean` and then run `make`
 
 ## Running COSMOS
+
+Once NOS3 is launched, the cFS flight software and the COSMOS _NOS3 Launcher_ will start.
+
+![NOS3 COSMOS Launcher](https://raw.githubusercontent.com/wiki/nasa/nos3/img/NOS3-COSMOS-Launcher.png)
+
+COSMOS may command cFS to send telemetry back to COSMOS by:
+1.  From the _NOS3 Launcher_, open the COSMOS _Command and Telemetry Server_ and enter:
+    1.  --config `nos3_cmd_tlm_server.txt`
+    2.  --system `nos3_system.txt`
+    3.  For the _MISSION_INT_ interface, the _Connected?_ attribute should read `true`
+![COSMOS Command and Telemetry Server](https://raw.githubusercontent.com/wiki/nasa/nos3/img/COSMOS-CNT-Server.png)
+2.  From the _NOS3 Launcher_, open the COSMOS _Command Sender_ under _Commanding and Scripting_ and enter:
+    1.  In the _Command Sender Options_ Window:  --system `nos3_system.txt`
+    2.  In the _Command Sender_ Window, select _Target_ to be `CFS`
+    3.  Select _Command_ to be `TO_ENABLE_OUTPUT_CC`
+    4.  Click `Send`
+![COSMOS Command Sender, Enabling Telemetry](https://raw.githubusercontent.com/wiki/nasa/nos3/img/Command-Sender.png)
+3.  Notice under the _COSMOS Command and Telemetry Server_ Window that the following data fields update:
+    1.  `Bytes Tx` and `Cmd Pkts` should change from 0 to a positive number
+    2.  `Bytes Rx` and `Tlm Pkts` should start counting up as telemetry is received
+![COSMOS C&T Server, Bytes Transmitted and Received](https://raw.githubusercontent.com/wiki/nasa/nos3/img/COSMOS-CNT-BytesRx.png)
+4.  From the _NOS3 Launcher_, open the COSMOS _Packet Viewer_ under _Telemetry_
+    1.  In the _Packet Viewer Options_ Window:  --system `nos3_system.txt`
+    2.  In the _Packet Viewer_ Window, select _Target_ to be `CFS`
+    3.  Select _Packet_ to be `CFE_EVS_PACKET`
+    4.  Scroll to see the _MESSAGE_ field live updates (line 16)
+    5.  Telemetry packets may be viewed for other apps, once they are commanded to send telemetry
+    6.  Application telemetry fields which are stale are displayed in fuscia
+![COSMOS Packet Viewer, CFE_EVS_PACKET](https://raw.githubusercontent.com/wiki/nasa/nos3/img/COSMOS-PacketViewer.png)
+
