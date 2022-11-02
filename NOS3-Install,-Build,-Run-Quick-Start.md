@@ -13,7 +13,7 @@ On the host computer:
 8.  Run `vagrant up` and wait to return to a prompt
     * This can take anywhere from a few minutes to hours depending on internet speeds and host PC specs
     * The VM may reboot multiple times in order to finish installing packages for you automatically, so wait for that prompt!
-    * **Sometimes ansible does not seem to install and there is an error like "Could not get lock /var/lib/apt/lists/lock".  If this happens, run `vagrant provision` to install ansible and provision.
+    * **Sometimes ansible does not seem to install and there is an error like "Could not get lock /var/lib/apt/lists/lock".  If this happens, run `vagrant provision` to install ansible and provision.**
 9.  Vagrant will automatically load the virtual machine to Virtual Box, and it will be ready for use
 10. Login to the **_nos3_** user using the password **_nos3123!_** and get to work!  (If needed, the **_vagrant_** user has password **_vagrant_**)
 
