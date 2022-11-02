@@ -21,6 +21,21 @@ On the host computer:
 
 ## Building NOS3
 
+Log in to the NOS3 VM, username / password : `nos3` / `nos3123!`
+
+1.  Access the nos3 repository on the host machine.  (This may already be done if you do `vagrant up`.  Vagrant mounts the nos3 repository in the VM at `/home/nos3/Desktop/github-nos3`.)  From the guest VM:
+    1.  Add Virtual Box Guest Additions:
+        1.  Go to Virtual Box menu -> Devices -> Insert Guest Additions CD image...
+        2.  Click `Run` in the resulting dialog box
+    2.  Add a shared folder with the nos3 repository code:
+        1.  Go to Virtual Box menu -> Devices -> Shared Folders -> Shared Folders Settings...
+        2.  Add a new Shared Folder (folder with + sign) and select the location of the nos3 repository on the host
+        3.  Check `Auto-mount` and `Make Permanent`
+        4.  Reboot the VM
+2.  Build the NOS3 software
+    1.  Navigate to the nos3 shared folder after the VM reboot above
+    2.  Run `make`
+
 ## Running NOS3
 
 ## Running COSMOS
