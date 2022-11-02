@@ -38,4 +38,12 @@ Log in to the NOS3 VM, username / password : `nos3` / `nos3123!`
 
 ## Running NOS3
 
+In the NOS3 VM:
+
+1.  Navigate to the nos3 shared folder (created by Vagrant at `/home/nos3/Desktop/github-nos3` or created by you using the instructions above)
+2.  Run `make launch` in the nos3 directory from the terminal
+![NOS3 Running](https://raw.githubusercontent.com/wiki/nasa/nos3/img/NOS3-Running.png)
+3.  To exit the simulation, run `make stop` in the nos3 directory from the terminal
+4.  To rebuild NOS3 from the repository baseline, first run `make clean` and then run `make`
+
 ## Running COSMOS
