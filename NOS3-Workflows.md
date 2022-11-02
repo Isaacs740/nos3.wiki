@@ -1,5 +1,4 @@
 Two workflows are common to utilize NOS3 as a user / developer:
-
 1.  Solely in the VM (git clone within the VM)
 2.  Develop on host machine, test in VM (git clone on the host, share the git folder into the VM)
 
