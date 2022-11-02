@@ -1,4 +1,4 @@
-# Quick Start to Installing, Building, and Running NOS3
+# Installing, Building, and Running NOS3
 
 ## Installing NOS3
 
