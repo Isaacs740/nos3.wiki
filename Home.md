@@ -9,6 +9,7 @@ NOS3 is an open-source, software only test bed for small satellites available vi
 # Documentation
 * [Architecture](https://github.com/nasa/nos3/wiki/NOS3-Architecture)
 * [NOS Engine](https://github.com/nasa/nos3/wiki/NOS-Engine)
+* [Ground Systems](https://github.com/nasa/nos3/wiki/NOS3-Ground-Systems)
 
 # Components
 
