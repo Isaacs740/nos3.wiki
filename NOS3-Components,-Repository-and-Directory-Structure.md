@@ -37,3 +37,36 @@ Most of the subdirectories/submodules of the NOS3 repository are common core cod
 
 # Directory Structure
 
+Do not modify these files/directories/submodules other than as specified in _What to customize_ above.
+
+* Vagrantfile - file for creating NOS3 virtual machine using Vagrant and Virtual Box
+* Makefile - top level Makefile with convenience targets for preparing the build, building, cleaning, launching and stopping
+* components
+  * ComponentSettings.cmake - Common build settings
+  * One submodule per component that is part of the spacecraft/mission; each component has the following subdirectories:
+    * fsw - application flight software
+    * gsw - COSMOS command and telemetry tables
+    * sim - hardware simulation software
+* fsw
+  * apps - core Flight Software applications
+  * build - flight software build artifacts location
+  * cfe - core Flight Executive
+  * nos3_defs - Mission specific definitions.  These should be customized.
+  * osal - Operating System Abstraction Layer
+  * psp - Platform Support Package
+  * tools - miscellaneous cFS tools
+* gsw
+  * ait - AIT configuration files
+  * cosmos - COSMOS configuration files.  Only one file in here should be customized.
+  * OrbitInviewPowerPrediction
+  * scripts - Convenience scripts.  Only launch.sh should be customized.
+* sims
+  * build - simulations build artifacts location
+  * cfg - configuration data for simulators and for the 42 dynamics simulator.  These should be customized.
+  * nos_time_driver - core functionality to drive time throughout flight software, simulators, and 42
+  * sim_common - core common framework code for implementing the plugin system and other core functionality of simulators
+  * sim_server - core configuration file for the NOS Engine Standalone Server
+  * sim_terminal - core functionality to provide a terminal for out of band control of hardware simulators
+  * truth_42_sim - core functionality to forward 42 dynamical truth data to COSMOS for telemetry displays
+
+
