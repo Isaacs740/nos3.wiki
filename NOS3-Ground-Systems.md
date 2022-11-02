@@ -6,7 +6,7 @@ COSMOS is an open source ground system provided via Ball Aerospace ([COSMOS](htt
 
 ![COSMOS Display](https://raw.githubusercontent.com/wiki/nasa/nos3/img/COSMOS-Display.png)
 
-# COSMOS to cFS Command and Telemetry Link Up
+## COSMOS to cFS Command and Telemetry Link Up
 
 The link to a Ground Station is completed by two applications in cFS. These are the command ingest (CI) and telemetry output (TO) applications. In NOS3 these apps utilize UDP to communicate and are not meant for flight operations. The TO link is closed by default on start-up, but can be activated by sending a specific command packet. Commanding is done by using the Command Sender tool in COSMOS using the target named ‘CFS’ with a single command to ‘TO_ENABLE_OUTPUT_CC’. Once sent, the TO app will reply stating that telemetry is enabled. This is demonstrated in the screenshot below. It should be noted that only telemetry listed in the ‘to_config.h’ will be captured. Additional telemetry can be appended as necessary.
 
