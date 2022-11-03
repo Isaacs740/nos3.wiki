@@ -17,7 +17,7 @@ The following sections describe how to implement your own hardware model.
 ## Configuration Data Property Tree
 If configuration data from the XML file, which is represented as a configuration data property tree, is needed, it is retrieved using code like the following:
 
-```
+```c
 std::string param = config.get("simulator.<subname>.<subsubname>", "LITERAL");
 ```
 
@@ -30,7 +30,7 @@ The following is a list of common keys:
 2. `common.nos-connection-string` – Connect to nos time node ("\<commonkey\>", "tcp://ip:port")
 3. `common.absolute-start-time` – The absolute start time of the simulation in decimal seconds from the J2000 epoch.
 4. `common.sim-microseconds-per-tick` – The integer number of microseconds the simulation should advance for every time tick. Note that NOS Engine distributes time on its busses as a count of ticks. So if your hardware model or data provider receive the number of ticks that represents the simulation time, it can convert this to real world simulation time using:
-```
+```c
 double abs_time =_absolute_start_time + (double(ticks *_sim_microseconds_per_tick)) / 1000000.0;
 ```
 5. `simulator.name` – The name you gave your simulator; it should agree with the string you put in the `main` function (see below).
@@ -46,11 +46,11 @@ The formula for creating a new hardware model is the following:
 2. Create a constructor that takes a `const boost::property_tree::ptree&` parameter which contains configuration data. Have the constructor retrieve configuration data and save any parameters and create any connections, data providers, or perform any other initialization that needs done for the hardware model.
 3. Create a `void run(void)` method. This method should perform whatever tasks are supposed to be done when the hardware model is running.
 4. Create a name string for your hardware model (e.g. `FOOHARDWARE`) and add a line like the following to your source file:
-```
+```c
 REGISTER_HARDWARE_MODEL(FooHardwareModel,"FOOHARDWARE");
 ```
 5. If the hardware model uses a data provider, the hardware model could have a member variable of type `SimIDataProvider *`, which can be set in the hardware model constructor based on configuration data by lines like (assuming the member variable name is `_sim_data_provider`)):
-```
+```c
 std::string dp_name = config.get("simulator.hardware-model.data-provider.type", "BARPROVIDER");
 _sim_data_provider = SimDataProviderFactory::Instance().Create(dp_name, config);
 ```
@@ -61,7 +61,7 @@ The formula for creating a new data provider is the following:
 2. Create a constructor that takes a `const boost::property_tree::ptree&` parameter which contains configuration data. Have the constructor retrieve configuration data and save any parameters or do any initialization that needs done for the data provider.
 3. Create a `virtual boost::shared_ptr<SimIDataPoint> get_data_point(void) const;` method… that does whatever is supposed to be done to retrieve (or compute or whatever) a data point when your data provider is asked for a data point and which returns a pointer to the retrieved data point. You should also create a class that inherits publicly from `SimIDataPoint` to hold the data that you return from the data provider.
 4. Create a name string for your data provider (e.g. `BARPROVIDER`) and add a line like the following to your source file:
-```
+```c
 REGISTER_DATA_PROVIDER(BarDataProvider,"BARPROVIDER");
 ```
 
@@ -73,7 +73,7 @@ The command connection of a simulation hardware model is not a normal connection
 
 The base `SimIHardwareModel` creates a node on a command bus so that any hardware model simulation can be commanded. In order for a simulation to perform actions based on commands received on the command bus, the only thing that needs done in the hardware model is the following:
 1. In the hardware model class, override the `SimIHardwareModel` method:
-```
+```c
 void command_callback(NosEngine::Common::Message msg)
 ```
 
@@ -82,80 +82,86 @@ For an example of how data is received by and returned from the hardware model i
 ### Time Connection
 For the hardware simulator to have a notion of time in the real world, it registers a node with NOS Engine as a time client node. The formula for creating and using a time client node is:
 In the hardware model class, add member variables for the bus and time node, e.g.:
-```
+```c
 std::unique_ptr<NosEngine::Client::Bus> _time_bus;
 NosEngine::Client::TimeClient* _time_node;
 ```
 In the hardware model constructor:
 1. The base `SimIHardwareModel` class has an existing hub, member variable `_hub` for the bus to connect to. The connection string for NOS Engine can be retrieved from the XML configuration data by a call like:
-```
+```c
 std::string connection_string = config.get("common.nos-connection-string", "tcp://127.0.0.1:12001");
 ```
 2. Add a "time" type connection to the XML configuration file something like:
-```
+```xml
 <connection><type>time</type><bus-name>command</bus-name><node-name>my-time-node</node-name></connection>
 ```
 3. Retrieve the bus name and node name into `std::string` variables like `time_bus_name` and `time_node_name`. For an example of how to do so, please see the example simulator.
 4. Create a bus object:
-```
+```c
 _time_bus.reset(new NosEngine::Client::Bus(_hub, connection_string, time_bus_name));
 ```
 5. Create a time client node on the bus:
-```
+```c
 _time_node = _time_bus->get_or_create_time_client(time_node_name);
 ```
 In hardware model methods that need time:
 1. To get the number of "ticks" that have elapsed, call:
-```
+```c
 _time_node->get_last_time()
 ```
 2. To convert this to real world time, the `SimIHardwareModel` has member variables `_absolute_start_time` and `_sim_microseconds_per_tick` (set from data in the common section of the XML configuration file), and they can be used to compute real world time by:
-```
+```c
 _absolute_start_time + (double(_time_node->get_last_time() * _sim_microseconds_per_tick)) / 1000000.0);
 ```
 To clean up, in the hardware model destructor, call:
-```
+```c
 _time_bus.reset();
 ```
 
 ### UART Connection
 For hardware that is connected via UART, the formula for the hardware to creating and using a node on the UART bus is the following:
 In the hardware model class, add a member variable for the UART connection like the following:
-```
+```c
 std::unique_ptr<NosEngine::Uart::Uart> _uart_connection;
 ```
 In the hardware model constructor:
 1. The base `SimIHardwareModel` class has an existing hub, member variable `_hub` for the bus to connect to. The connection string for NOS Engine can be retrieved from the XML configuration data by a call like:
-```
+```c
 std::string connection_string = config.get("common.nos-connection-string", "tcp://127.0.0.1:12001");
 ```
 2. Add a "usart" type connection to the XML configuration file something like:
-```
+```xml
 <connection><type>usart</type><bus-name>usart_0</bus-name><node-port>99999</node-port></connection>
 ```
 3. Retrieve the bus name and node port into `std::string` variables like `bus_name` and `node_port`. For an example of how to do so, please see the example simulator.
 4. Create a UART connection object:
-```
+```c
 _uart_connection.reset(new NosEngine::Uart::Uart(_hub, config.get("simulator.name", "foosim"), connection_string, bus_name));
 ```
 5. Open the connection and set a callback for when the hardware UART is read:
-```
+```c
 _uart_connection->open(node_port);
 _uart_connection->set_read_callback(std::bind(&FooHardwareModel::uart_read_callback, this, std::placeholders::_1, std::placeholders::_2));
 ```
 Create a hardware model method for the callback (here is where most of the custom work for a specific hardware model would be done):
 1. The signature should be like:
-```void FooHardwareModel::uart_read_callback(const uint8_t *buf, size_t len);```
+```c
+void FooHardwareModel::uart_read_callback(const uint8_t *buf, size_t len);
+```
 2. To return data, use the UART method:
-```size_t UART::write(const uint8_t *const buf, size_t len);```
+```c
+size_t UART::write(const uint8_t *const buf, size_t len);
+```
 3. For an example, consult the example sim code.
 In the hardware model destructor, make the call:
-```_uart_connection->close();```
+```c
+_uart_connection->close();
+```
 
 # Writing Your Own Simulator
 The following formula describes how to create a simulator using a hardware model (and optionally a data provider) created using the formulas above:
 1. Create a main source file with the following contents:
-```C
+```c
 #include <ItcLogger/Logger.hpp>
 #include <sim_config.hpp>
 namespace Nos3
@@ -168,16 +174,14 @@ main(int argc, char *argv[])
     std::string simulator_name = "foosim"; // this is the ONLY simulator specific line!
     // Determine the configuration and run the simulator
     Nos3::SimConfig sc(argc, argv);
-    Nos3::sim_logger->info("main: %s simulator starting",
-    simulator_name.c_str());
+    Nos3::sim_logger->info("main: %s simulator starting", simulator_name.c_str());
     sc.run_simulator(simulator_name);
-    Nos3::sim_logger->info("main: %s simulator terminating",
-    simulator_name.c_str());
+    Nos3::sim_logger->info("main: %s simulator terminating", simulator_name.c_str());
 }
 ```
 2. Change "foosim" to whatever you would like the name of your simulator to be
 3. Add XML like the following inside the `<simulators></simulators>` tags in the standard configuration file (the standard configuration file name is `nos3-simulator.xml`)
-```
+```xml
 <simulator>
    <name>foosim</name>
    <active>true</active>
