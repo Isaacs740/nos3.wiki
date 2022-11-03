@@ -7,3 +7,4 @@
 7.  [NOS3 Running Executables and Windows](https://github.com/nasa/nos3/wiki/NOS3-Running-Executables-and-Windows)
 8.  [NOS3 Workflows](https://github.com/nasa/nos3/wiki/NOS3-Workflows)
 9.  [NOS3 Hardware Simulator Framework / Example Simulator](https://github.com/nasa/nos3/wiki/NOS3-Hardware-Simulator-Framework,-Example-Simulator)
+10. [NOS3 42 Orbit and Attitude Dynamics](https://github.com/nasa/nos3/wiki/NOS3-42-Orbit-and-Attitude-Dynamics)
