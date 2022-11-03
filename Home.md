@@ -14,8 +14,9 @@ NOS3 is an open-source, software only test bed for small satellites available vi
 * [Components, Repository and Directory Structure](https://github.com/nasa/nos3/wiki/NOS3-Components,-Repository-and-Directory-Structure)
 * [Running Executables and Windows](https://github.com/nasa/nos3/wiki/NOS3-Running-Executables-and-Windows)
 * [Workflows](https://github.com/nasa/nos3/wiki/NOS3-Workflows)
-* [NOS3 Hardware Simulator Framework / Example Simulator](https://github.com/nasa/nos3/wiki/NOS3-Hardware-Simulator-Framework,-Example-Simulator)
-* [NOS3 42 Orbit and Attitude Dynamics](https://github.com/nasa/nos3/wiki/NOS3-42-Orbit-and-Attitude-Dynamics)
+* [Hardware Simulator Framework / Example Simulator](https://github.com/nasa/nos3/wiki/NOS3-Hardware-Simulator-Framework,-Example-Simulator)
+* [42 Orbit and Attitude Dynamics](https://github.com/nasa/nos3/wiki/NOS3-42-Orbit-and-Attitude-Dynamics)
+* [cFS Development](https://github.com/nasa/nos3/wiki/NOS3-cFS-Development)
 
 # Components
 
