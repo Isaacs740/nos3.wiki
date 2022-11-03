@@ -155,7 +155,7 @@ In the hardware model destructor, make the call:
 # Writing Your Own Simulator
 The following formula describes how to create a simulator using a hardware model (and optionally a data provider) created using the formulas above:
 1. Create a main source file with the following contents:
-```
+```C
 #include <ItcLogger/Logger.hpp>
 #include <sim_config.hpp>
 namespace Nos3
