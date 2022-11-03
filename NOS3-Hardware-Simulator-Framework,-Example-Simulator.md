@@ -81,75 +81,75 @@ For an example of how data is received by and returned from the hardware model i
 
 ### Time Connection
 For the hardware simulator to have a notion of time in the real world, it registers a node with NOS Engine as a time client node. The formula for creating and using a time client node is:
-1. In the hardware model class, add member variables for the bus and time node, e.g.:
+In the hardware model class, add member variables for the bus and time node, e.g.:
 ```
 std::unique_ptr<NosEngine::Client::Bus> _time_bus;
 NosEngine::Client::TimeClient* _time_node;
 ```
-2. In the hardware model constructor:
-   1. The base `SimIHardwareModel` class has an existing hub, member variable `_hub` for the bus to connect to. The connection string for NOS Engine can be retrieved from the XML configuration data by a call like:
+In the hardware model constructor:
+1. The base `SimIHardwareModel` class has an existing hub, member variable `_hub` for the bus to connect to. The connection string for NOS Engine can be retrieved from the XML configuration data by a call like:
 ```
 std::string connection_string = config.get("common.nos-connection-string", "tcp://127.0.0.1:12001");
 ```
-   2. Add a "time" type connection to the XML configuration file something like:
+2. Add a "time" type connection to the XML configuration file something like:
 ```
 <connection><type>time</type><bus-name>command</bus-name><node-name>my-time-node</node-name></connection>
 ```
-   3. Retrieve the bus name and node name into `std::string` variables like `time_bus_name` and `time_node_name`. For an example of how to do so, please see the example simulator.
-   4. Create a bus object:
+3. Retrieve the bus name and node name into `std::string` variables like `time_bus_name` and `time_node_name`. For an example of how to do so, please see the example simulator.
+4. Create a bus object:
 ```
 _time_bus.reset(new NosEngine::Client::Bus(_hub, connection_string, time_bus_name));
 ```
-   5. Create a time client node on the bus:
+5. Create a time client node on the bus:
 ```
 _time_node = _time_bus->get_or_create_time_client(time_node_name);
 ```
-3. In hardware model methods that need time:
-   1. To get the number of "ticks" that have elapsed, call:
+In hardware model methods that need time:
+1. To get the number of "ticks" that have elapsed, call:
 ```
 _time_node->get_last_time()
 ```
-   2. To convert this to real world time, the `SimIHardwareModel` has member variables `_absolute_start_time` and `_sim_microseconds_per_tick` (set from data in the common section of the XML configuration file), and they can be used to compute real world time by:
+2. To convert this to real world time, the `SimIHardwareModel` has member variables `_absolute_start_time` and `_sim_microseconds_per_tick` (set from data in the common section of the XML configuration file), and they can be used to compute real world time by:
 ```
 _absolute_start_time + (double(_time_node->get_last_time() * _sim_microseconds_per_tick)) / 1000000.0);
 ```
-4. To clean up, in the hardware model destructor, call:
+To clean up, in the hardware model destructor, call:
 ```
 _time_bus.reset();
 ```
 
 ### UART Connection
 For hardware that is connected via UART, the formula for the hardware to creating and using a node on the UART bus is the following:
-1. In the hardware model class, add a member variable for the UART connection like the following:
+In the hardware model class, add a member variable for the UART connection like the following:
 ```
 std::unique_ptr<NosEngine::Uart::Uart> _uart_connection;
 ```
-2. In the hardware model constructor:
-   1. The base `SimIHardwareModel` class has an existing hub, member variable `_hub` for the bus to connect to. The connection string for NOS Engine can be retrieved from the XML configuration data by a call like:
+In the hardware model constructor:
+1. The base `SimIHardwareModel` class has an existing hub, member variable `_hub` for the bus to connect to. The connection string for NOS Engine can be retrieved from the XML configuration data by a call like:
 ```
 std::string connection_string = config.get("common.nos-connection-string", "tcp://127.0.0.1:12001");
 ```
-   2. Add a "usart" type connection to the XML configuration file something like:
+2. Add a "usart" type connection to the XML configuration file something like:
 ```
 <connection><type>usart</type><bus-name>usart_0</bus-name><node-port>99999</node-port></connection>
 ```
-   3. Retrieve the bus name and node port into `std::string` variables like `bus_name` and `node_port`. For an example of how to do so, please see the example simulator.
-   4. Create a UART connection object:
+3. Retrieve the bus name and node port into `std::string` variables like `bus_name` and `node_port`. For an example of how to do so, please see the example simulator.
+4. Create a UART connection object:
 ```
 _uart_connection.reset(new NosEngine::Uart::Uart(_hub, config.get("simulator.name", "foosim"), connection_string, bus_name));
 ```
-   5. Open the connection and set a callback for when the hardware UART is read:
+5. Open the connection and set a callback for when the hardware UART is read:
 ```
 _uart_connection->open(node_port);
 _uart_connection->set_read_callback(std::bind(&FooHardwareModel::uart_read_callback, this, std::placeholders::_1, std::placeholders::_2));
 ```
-3. Create a hardware model method for the callback (here is where most of the custom work for a specific hardware model would be done):
-   1. The signature should be like:
+Create a hardware model method for the callback (here is where most of the custom work for a specific hardware model would be done):
+1. The signature should be like:
 ```void FooHardwareModel::uart_read_callback(const uint8_t *buf, size_t len);```
-   2. To return data, use the UART method:
+2. To return data, use the UART method:
 ```size_t UART::write(const uint8_t *const buf, size_t len);```
-   3. For an example, consult the example sim code.
-4. In the hardware model destructor, make the call:
+3. For an example, consult the example sim code.
+In the hardware model destructor, make the call:
 ```_uart_connection->close();```
 
 # Writing Your Own Simulator
