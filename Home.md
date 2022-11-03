@@ -34,3 +34,20 @@ cFS | NASA Core Flight Software (cFS) is an open source Fight Software used as t
 COSMOS | COSMOS is open source ground system software developed by Ball Aerospace which is used to provide command and control of the flight software.
 AIT | AIT is a light weight open source ground system developed by JPL that provides command and control to the flight software.
 OIPP | Orbit , Inview, and Power Planning (OIPP) is an ITC developed planning tool which can use current two line element (TLE) sets from the internet or a TLE file to project satellite to ground station inview times and satellite eclipse and sunlight times.
+
+# FAQ
+1.  How do I login to the NOS3 virtual machine?
+    * user: nos3, password: nos3123!
+    * user: vagrant, password: vagrant
+2.  NOS Engine bus ports fail on launch
+    * NOS Engine allows dynamic connections and disconnects and ensures ports are closed before connecting.  Ports may work again after an initial "Not connect".
+3.  When the cFS flight software starts it cannot find my application or startup script
+    * Make sure that your application is build correctly and the shared object library (.so) is present.  Likewise, ensure that the app name is correctly listed in `fsw/nos3_defs/cpuN_cfe_es_startup.scr` and `fsw/nos3_defs/targets.cmake`.
+    * For further information, please check the NASA/cFS git repository and documentation.
+4.  How do I connect my own standalone flight software?
+    * Be sure to have all port numbers consistent between all components in NOS3, including 42.
+5.  Why does cFS constantly crash on start-up and/or force me to restart my PC to rerun?
+    * NASA's cFS is safety-critical flight software.  Make sure you are building your applications to specification and that you are properly using the PSP and OSAL calls from within your apps.
+    * It is best to **_not_** run cFS as sudo.  If you are doing this, make sure you have configured for your host or are providing appropriate run-time arguments with cFS.
+
+
