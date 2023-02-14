@@ -1,5 +1,21 @@
 NOS3 simulator code has been developed in C++ with Boost and relies on the NASA Operational Simulator (NOS) Engine for providing the software busses, nodes, and other connections that simulate the hardware busses such as UART (universal asynchronous receiver/transmitter), I2C (Inter-Integrated Circuit), SPI (Serial Peripheral Interface), CAN (Controller Area Network), and discrete I/O (input/output) signals/connections/busses. NOS Engine also provides the mechanism to distribute time to all the simulators (and to the flight software).
 
+# Architectural Whys
+## Why NOS Engine?
+NOS Engine was chosen as the abstract hardware bus interface for two reasons.
+1.  On the flight software side, writing a single hardware library with an API to various common hardware bus types (UART, SPI, I2C, etc.) makes it almost trivial to build for both real hardware and (NOS3) simulated hardware.  
+1.  On the simulator side, NOS Engine provides an easy to use interface and (future capability) the ability to model things like hardware faulting, bus dropouts/errors, etc.
+
+## Why Hardware Models, plug-ins, abstract factories, etc.?
+This enables hardware simulators to be extremely XML driven.  As long as the simulator executable knows of (point it to a directory) or can find (specify shared object library file(s) in XML) a source of simulator hardware library(s), the simulator executable can be tiny and extensible, relying on plug-in shared object libraries to provide the needed hardware simulators.  For examples of the power this plug-in architecture provides, consult `all_simulators.cpp` / `nos3-all-simulators` (run all active hardware models in the XML configuration file, each in its own thread) and `single_simulator.cpp` / `nos3-single-simulator` (run a single active hardware mode in the XML file by specifying its name on the command line) in the `sim_common` submodule repository.
+
+## Why Data Providers?
+NOS Engine provides a clean interface for hardware models to various typical hardware bus types and plug-ins provide the motivation for plug and play hardware models.  
+
+But why have plug-in data providers?  
+
+The reasoning for this is to decouple the hardware model from its source of "truth" data, especially about things like sun vectors, sun angles, positions, etc.  There can be many models of GPS hardware, but pretty much any model of GPS hardware will need a source of position data to transmit across the hardware bus (in something like NEMA format over a UART or perhaps some proprietary binary format).  This source of data could be a file (used extensively in early NOS3 development) or 42 (used extensively for "truth" data in current simulators).  In addition, this allows for easy extensibility to future data providers that have not even been thought of yet or to alternatives for 42.  As long as you, the hardware simulator developer, agree (with yourself) on an interface between your hardware model plug-in(s) and your data provider plug-in(s), the sky is the limit for current and future flexibility/extensibility.  And you have complete control over that (hardware model to/from data provider) interface, unlike the interface to an external "truth" provider (e.g. 42).
+
 # Background and Supporting Concepts
 ## Abstract Factory Design Pattern
 C++ is a programming language that supports the Object Oriented programming paradigm, and within that paradigm, one of the most powerful design abstractions built on top of that paradigm are design patterns. The specific design pattern which has been heavily used within the NOS3 simulators to make them flexible and extensible is the Abstract Factory design pattern. This design pattern is described in many places, but one fairly easy to understand description is in the article “Abstract Factory Step-by-Step Implementation in C++” at http://www.codeproject.com/Articles/751869/Abstract-Factory-Step-by-Step-Implementation-in-Cp .
@@ -27,25 +43,26 @@ Second, when the code above is executed, the data type of the literal `"LITERAL"
 
 The following is a list of common keys:
 1. `common.log-config-file` – The name of the configuration file for logging using the ITC Logger class; you should not normally need to do anything with this.
-2. `common.nos-connection-string` – Connect to nos time node ("\<commonkey\>", "tcp://ip:port")
-3. `common.absolute-start-time` – The absolute start time of the simulation in decimal seconds from the J2000 epoch.
-4. `common.sim-microseconds-per-tick` – The integer number of microseconds the simulation should advance for every time tick. Note that NOS Engine distributes time on its busses as a count of ticks. So if your hardware model or data provider receive the number of ticks that represents the simulation time, it can convert this to real world simulation time using:
+1. `common.nos-connection-string` – Connection to NOS Engine Server
+1. `common.absolute-start-time` – The absolute start time of the simulation in decimal seconds from the J2000 epoch.
+1. `common.sim-microseconds-per-tick` – The integer number of microseconds the simulation should advance for every time tick. Note that NOS Engine distributes time on bus(s) as a count of ticks. So if your hardware model or data provider receive the number of ticks (from a bus that has time driven by a time master) that represents the simulation time, it can convert this to NOS3 synchronized simulation real world time using:
 ```c
 double abs_time =_absolute_start_time + (double(ticks *_sim_microseconds_per_tick)) / 1000000.0;
 ```
-5. `simulator.name` – The name you gave your simulator; it should agree with the string you put in the `main` function (see below).
-6. `simulator.active` – Normally true; if false, then your simulator will not be run when the `SimConfig::run_simulator` method is called in the main function (see below).
-7. `simulator.hardware-model.type` – The name string for your hardware model.
-8. `simulator.hardware-model.connections` – A list of \<connection\>\</connection\> tags which describes the connections that the hardware model has.
-9. `simulator.hardware-model.data-provider` – Information on the data provider (if one is used and created using the data provider factory).
-10. `simulator.hardware-model.data-provider.type` – The name string for your data provider (if one is used).
+5. `common.real-microseconds-per-tick` – Normally used by a single main time driver to determine how long to delay between sending simulated ticks on NOS Engine bus(s).  Rarely but possibly used by hardware simulators if they need to delay for an amount of real time (a hardware simulator should typically be using simulated time).
+1. `simulator.name` – The name you gave your simulator; it should agree with the string you put in the `main` function (see below).
+1. `simulator.active` – Normally true; if false, then your simulator will not be run when the `SimConfig::run_simulator` method is called in the main function (see below).
+1. `simulator.hardware-model.type` – The name string for your hardware model.  Matched against the name string given in the `REGISTER_HARDWARE_MODEL` call that must be present in the source code for every hardware model that conforms to the plug-in model.
+1. `simulator.hardware-model.connections` – A list of \<connection\>\</connection\> tags which describes the connections that the hardware model has.
+1. `simulator.hardware-model.data-provider` – Information on the data provider (if one is used and created using the data provider factory).
+1. `simulator.hardware-model.data-provider.type` – The name string for your data provider (if one is used).  Matched against the name string given in the `REGISTER_DATA_PROVIDER` call that must be present in the source code for every data provider that conforms to the plug-in model.
 
 ## Hardware Model
 The formula for creating a new hardware model is the following:
 1. In namespace `Nos3`, create a class (e.g. `FooHardwareModel`) that inherits publicly from `SimIHardwareModel`.
-2. Create a constructor that takes a `const boost::property_tree::ptree&` parameter which contains configuration data. Have the constructor retrieve configuration data and save any parameters and create any connections, data providers, or perform any other initialization that needs done for the hardware model.
-3. Create a `void run(void)` method. This method should perform whatever tasks are supposed to be done when the hardware model is running.
-4. Create a name string for your hardware model (e.g. `FOOHARDWARE`) and add a line like the following to your source file:
+1. Create a constructor that takes a `const boost::property_tree::ptree&` parameter which contains configuration data. Have the constructor retrieve configuration data and save any parameters and create any connections, data providers, or perform any other initialization that needs done for the hardware model.
+1. Create a `void run(void)` method. This method should perform whatever tasks are supposed to be done when the hardware model is running.
+1. Create a name string for your hardware model (e.g. `FOOHARDWARE`) and add a line like the following to your source file:
 ```c
 REGISTER_HARDWARE_MODEL(FooHardwareModel,"FOOHARDWARE");
 ```
@@ -58,9 +75,9 @@ _sim_data_provider = SimDataProviderFactory::Instance().Create(dp_name, config);
 ## Data Provider
 The formula for creating a new data provider is the following:
 1. In namespace `Nos3`, create a class (e.g. `BarDataProvider`) that inherits publicly from `SimIDataProvider`.
-2. Create a constructor that takes a `const boost::property_tree::ptree&` parameter which contains configuration data. Have the constructor retrieve configuration data and save any parameters or do any initialization that needs done for the data provider.
-3. Create a `virtual boost::shared_ptr<SimIDataPoint> get_data_point(void) const;` method… that does whatever is supposed to be done to retrieve (or compute or whatever) a data point when your data provider is asked for a data point and which returns a pointer to the retrieved data point. You should also create a class that inherits publicly from `SimIDataPoint` to hold the data that you return from the data provider.
-4. Create a name string for your data provider (e.g. `BARPROVIDER`) and add a line like the following to your source file:
+1. Create a constructor that takes a `const boost::property_tree::ptree&` parameter which contains configuration data. Have the constructor retrieve configuration data and save any parameters or do any initialization that needs done for the data provider.
+1. Create a `virtual boost::shared_ptr<SimIDataPoint> get_data_point(void) const;` method… that does whatever is supposed to be done to retrieve (or compute or whatever) a data point when your data provider is asked for a data point and which returns a pointer to the retrieved data point. You should also create a class that inherits publicly from `SimIDataPoint` to hold the data that you return from the data provider.
+1. Create a name string for your data provider (e.g. `BARPROVIDER`) and add a line like the following to your source file:
 ```c
 REGISTER_DATA_PROVIDER(BarDataProvider,"BARPROVIDER");
 ```
