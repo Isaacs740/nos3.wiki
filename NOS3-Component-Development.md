@@ -28,7 +28,7 @@ Note that it is assumed telemetry messages are also within range without the 0x1
   - Protocol(s): SPI
   - MSGID range: 0x192A - 0x192B
 * Radio
-  - Protocol(s): Sockets and GPIO
+  - Protocol(s): Sockets
   - MSGID range: 0x1930 - 0x1931
 * Reaction Wheel
   - Protocol(s): UART
@@ -37,7 +37,7 @@ Note that it is assumed telemetry messages are also within range without the 0x1
   - Protocol(s): UART
   - MSGID range: 0x18FA - 0x18FB
 * Star Tracker
-  - Protocol(s): DMA via HWLIB's memory access commands
+  - Protocol(s): SpaceWire
   - MSGID range: 0x1935 - 0x1936
 * Torquers
   - Protocol(s): PWM via HWLIB's TRQ commands
