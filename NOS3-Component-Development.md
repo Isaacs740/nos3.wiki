@@ -3,6 +3,9 @@ NOS3 provides a baseline set of generic components in order to provide an exampl
 ## Component Information
 High level reference information has been compiled for the various components.
 Note that it is assumed telemetry messages are also within range without the 0x1XXX indicating a command.
+* Attitude Determination and Control System (ADCS)
+  - Protocol(s): N/A
+  - MSGID range:
 * Camera - Arducam
   - Protocol(s): I2C and SPI
   - MSGID range: 0x18C8 - 0x18CA
