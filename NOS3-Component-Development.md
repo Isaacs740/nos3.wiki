@@ -5,7 +5,7 @@ High level reference information has been compiled for the various components.
 Note that it is assumed telemetry messages are also within range without the 0x1XXX indicating a command.
 * Attitude Determination and Control System (ADCS)
   - Protocol(s): N/A
-  - MSGID range: 0x1940 - 0x1941
+  - MSGID range: 0x1940 - 0x194F
 * Camera - Arducam
   - Protocol(s): I2C and SPI
   - MSGID range: 0x18C8 - 0x18CA
