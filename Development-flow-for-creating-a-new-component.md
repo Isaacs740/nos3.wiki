@@ -1,4 +1,5 @@
 # Overview of Development Flow:
+![image](https://github.com/nasa/nos3/assets/83376574/4c9ff6a8-d519-4bf4-b9af-3cebf966e3e7)
 
 ## Template Generation 
 The development of a new component starts with using the template generator provided by NOS3. This template establishes a standard format and structure for the component, ensuring consistency and combability with the rest of the framework. 
