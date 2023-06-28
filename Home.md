@@ -37,6 +37,25 @@ COSMOS | COSMOS is open source ground system software developed by Ball Aerospac
 AIT | AIT is a light weight open source ground system developed by JPL that provides command and control to the flight software.
 OIPP | Orbit , Inview, and Power Planning (OIPP) is an ITC developed planning tool which can use current two line element (TLE) sets from the internet or a TLE file to project satellite to ground station inview times and satellite eclipse and sunlight times.
 
+# Why should NOS3 be used? 
+NOS3 should be used to validate the functionality and performance of satellite systems before deployment. NOS3 can be used as a starting point for development and throughout the rest of the mission lifecycle. It enables developers to test different scenarios and configurations, identify potential issues, and refine the system design. By utilizing NOS3, the risks associated with satellite missions can be reduced and operational efficiency can be improved. Some of NOS3 features include: 
+1)	Enabling multiple developers to build and test flight software with simulated hardware models 
+2)	Serving as an interface simulator for science instrument / payload teams to communicate with prior to hardware integration 
+3)	Supporting software development activities 
+4)	Enabling hardware integration to parallel software development 
+5)	Providing automated testing framework 
+6)	Increasing available test resources 
+7)	Enabling operation of the simulated spacecraft using the ground software command and telemetry databases 
+
+# When should NOS3 be used?    
+NOS3 ideally is used for initial developer training to flight and ground software while components are still being selected. Once component selection occurs development can begin - this early start is important because software does not scale with the size of the mission. 
+
+# How to get started with NOS3? Is there a demo or tutorial?
+To get started with NOS3, you can visit the official NOS3 website, nos3.org, or the GitHub repository maintained by NASA. The documentation provides detailed information on installation, configuration, and usage. Additionally, you can find tutorials and examples to help you understand and utilize NOS3 effectively. 
+
+# How should I go from NOS3 as is to my specific mission?
+To tailor NOS3 for your specific mission, you would typically create a new component within the framework that represents the unique characteristics of your satellite system. This involves defining the hardware interfaces, software behavior, and operational procedures specific to your mission. By customizing and extending the existing components or creating new ones, you can tailor NOS3 to match your mission requirements. 
+
 # FAQ
 1.  How do I login to the NOS3 virtual machine?
     * user: nos3, password: nos3123!
