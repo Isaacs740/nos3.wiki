@@ -16,6 +16,10 @@ In cases where hardware availability is delayed, the development of the flight s
 ## Component Updates and Refinements
 Once hardware testing becomes possible, additional time should be allocated to update the component based on insights and findings from the testing from the hardware testing phase. This includes making necessary adjustments within the NOS3 framework to ensure proper functionality and performance.
  
+# Generic Components
+Generic components provide a standardized starting point for building simulations and training materials. By including generic components, NOS3 can showcase standard commands, telemetry, and interfaces to potential users who are not familiar with the underlying software modules.
+Overall, the generic components in NOS3 ensures that the framework remains adaptable, flexible, and relevant to a wide range of small satellite missions. It empowers developers and mission teams to leverage existing components as building blocks and focus their efforts on specific mission requirements and optimizations, rather than starting from scratch.  
+
 ## NOS3 release 1.6.1 generic components:
 * Camera 
 * Coarse sun sensor 
@@ -27,3 +31,4 @@ Once hardware testing becomes possible, additional time should be allocated to u
 * Radio
 * Reaction wheels
 * Torquers 
+
