@@ -1,4 +1,7 @@
 Welcome to the NOS3 User's Manual and Developer's Guide.  This documentation is designed to provide information for users and developers that intend to utilize, enhance, and extend the NASA Operational Simulator for Small Satellites (NOS3).
+
+![image](https://github.com/Isaacs740/nos3/assets/83376574/f36350ed-b57c-414f-b642-8456573d2274)
+![image](https://github.com/Isaacs740/nos3/assets/83376574/4e4cc613-2ae2-420d-93ac-5299446b70a8)
  
 # NASA Operational Simulator for Small Satellites (NOS3)
 
