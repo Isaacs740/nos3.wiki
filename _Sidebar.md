@@ -10,6 +10,6 @@
 10. [NOS3 42 Orbit and Attitude Dynamics](https://github.com/nasa/nos3/wiki/NOS3-42-Orbit-and-Attitude-Dynamics)
 11. [NOS3 cFS Development](https://github.com/nasa/nos3/wiki/NOS3-cFS-Development)
 12. [NOS3 Component Development](https://github.com/nasa/nos3/wiki/NOS3-Component-Development)
-13. [NOS3 Component Development Flow]()
+13. [NOS3 Component Development Flow](https://github.com/Isaacs740/nos3/wiki/Component-Development-Flow)
 14. [NOS3 OIPP](https://github.com/nasa/nos3/wiki/NOS3-OIPP)
 15. [CryptoLib]()
