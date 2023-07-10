@@ -23,6 +23,8 @@ NOS3 serves as baseline architecture for satellite missions, offering a robust a
 * [42 Orbit and Attitude Dynamics](https://github.com/nasa/nos3/wiki/NOS3-42-Orbit-and-Attitude-Dynamics)
 * [cFS Development](https://github.com/nasa/nos3/wiki/NOS3-cFS-Development)
 * [OIPP](https://github.com/nasa/nos3/wiki/NOS3-OIPP)
+* [Component Development Flow](https://github.com/Isaacs740/nos3/wiki/Component-Development-Flow)
+* []()
 
 # Components
 
