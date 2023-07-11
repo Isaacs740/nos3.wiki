@@ -136,7 +136,7 @@ _time_bus.reset();
 ```
 
 ### UART Connection
-For hardware that is connected via UART, the formula for the hardware to creating and using a node on the UART bus is the following:
+For hardware that is connected via UART, the formula for the hardware to create and use a node on the UART bus is the following:
 In the hardware model class, add a member variable for the UART connection like the following:
 ```c
 std::unique_ptr<NosEngine::Uart::Uart> _uart_connection;
@@ -177,27 +177,7 @@ _uart_connection->close();
 
 # Writing Your Own Simulator
 The following formula describes how to create a simulator using a hardware model (and optionally a data provider) created using the formulas above:
-1. Create a main source file with the following contents:
-```c
-#include <ItcLogger/Logger.hpp>
-#include <sim_config.hpp>
-namespace Nos3
-{
-    ItcLogger::Logger *sim_logger;
-}
-int
-main(int argc, char *argv[])
-{
-    std::string simulator_name = "foosim"; // this is the ONLY simulator specific line!
-    // Determine the configuration and run the simulator
-    Nos3::SimConfig sc(argc, argv);
-    Nos3::sim_logger->info("main: %s simulator starting", simulator_name.c_str());
-    sc.run_simulator(simulator_name);
-    Nos3::sim_logger->info("main: %s simulator terminating", simulator_name.c_str());
-}
-```
-2. Change "foosim" to whatever you would like the name of your simulator to be
-3. Add XML like the following inside the `<simulators></simulators>` tags in the standard configuration file (the standard configuration file name is `nos3-simulator.xml`)
+1. Add XML like the following inside the `<simulators></simulators>` tags in the standard configuration file (the standard configuration file name is `nos3-simulator.xml`)
 ```xml
 <simulator>
    <name>foosim</name>
@@ -224,8 +204,8 @@ main(int argc, char *argv[])
    </hardware-model>
 </simulator>
 ```
-4. Customizing the XML:
-   1. The `simulator.name` should be the same as in your main function above.
+2. Customizing the XML:
+   1. The `simulator.name` should be the name you pass to `nos3-single-simulator` to execute.
    2. The `simulator.active` tag should be true unless you do not want your simulator to run in which case it should be false.
    3. The `simulator.library` tag should contain the name of the example simulator shared object library file (normally `lib<project>.so` where `<project>` is the project name given the project in the `CMakeLists.txt` file; see below)
    4. The `simulator.hardware-model.type` should be the same as the string you used in the `REGISTER_HARDWARE_MODEL` line above.
