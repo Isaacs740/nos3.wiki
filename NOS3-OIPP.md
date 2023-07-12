@@ -3,7 +3,7 @@
 Several planning tools are envisioned to be created for STF-1 mission operations. The first is the Orbit, Inview, and Power Planning tool. The role of OIPP will be to execute daily and perform the following tasks:
 
 1. Retrieve the most up to date two-line element set (TLE) data string for the STF-1 CubeSat,
-2. Propagate this element set forward for a number of days in the future, compute in view periods with STF-1 ground antennas (nominally only NASA Wallops) for a number of days in the future, and determine sunlight and eclipse periods for STF-1 for a number of days.
+2. Propagate this element set forward for a number of days in the future, compute in view periods with STF-1 ground antennas for a number of days in the future, and determine sunlight and eclipse periods for STF-1 for a number of days.
 
 It should be noted that the accuracy of all predictions deteriorates as the propagation is performed further into the future, thus the most accurate data will typically be for the first day in the future predictions and the least accurate data will typically be for the last day in the future predictions. Thus, the later future data is used for approximate planning, while the near future data is used for upcoming day(s) operations.
 

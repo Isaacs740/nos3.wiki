@@ -50,7 +50,7 @@ The following is a list of common keys:
 double abs_time =_absolute_start_time + (double(ticks *_sim_microseconds_per_tick)) / 1000000.0;
 ```
 5. `common.real-microseconds-per-tick` – Normally used by a single main time driver to determine how long to delay between sending simulated ticks on NOS Engine bus(s).  Rarely but possibly used by hardware simulators if they need to delay for an amount of real time (a hardware simulator should typically be using simulated time).
-1. `simulator.name` – The name you gave your simulator; it should agree with the string you put in the `main` function (see below).
+1. `simulator.name` – The name you gave your simulator; it should agree with the string you specify when running `nos3-single-simulator`.
 1. `simulator.active` – Normally true; if false, then your simulator will not be run when the `SimConfig::run_simulator` method is called in the main function (see below).
 1. `simulator.hardware-model.type` – The name string for your hardware model.  Matched against the name string given in the `REGISTER_HARDWARE_MODEL` call that must be present in the source code for every hardware model that conforms to the plug-in model.
 1. `simulator.hardware-model.connections` – A list of \<connection\>\</connection\> tags which describes the connections that the hardware model has.
@@ -169,8 +169,9 @@ void FooHardwareModel::uart_read_callback(const uint8_t *buf, size_t len);
 ```c
 size_t UART::write(const uint8_t *const buf, size_t len);
 ```
-3. For an example, consult the example sim code.
-In the hardware model destructor, make the call:
+For an example, consult the example sim code.
+
+3. In the hardware model destructor, make the call:
 ```c
 _uart_connection->close();
 ```

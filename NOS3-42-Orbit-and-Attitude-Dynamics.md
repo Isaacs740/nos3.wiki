@@ -39,8 +39,22 @@ In addition to using files of 42 data, 42 can output data to a TCP/IP socket. Th
 
 ## Coordinating 42 Time
 
-When data is output to a TCP/IP socket and in order to maintain a consistent real time reference within the system, 42 has been modified so that it can have its time driven by NOS Engine (which also drives hardware simulator and flight software time as well). To configure 42 to use NOS Engine driven time, the `Inp_Sim.txt`` and `Inp_NOS3.txt` files are modified as follows. In `Inp_Sim.txt` change the "Time Mode" line to have the value "NOS3". In `Inp_NOS3.txt` set the "NOS3 Time Connection String" line to have the connection string for contacting the NOS Engine Standalone Server and set the "Sim Time Bus" line to the NOS Engine bus name to use to retrieve time from.
+When data is output to a TCP/IP socket and in order to maintain a consistent real time reference within the system, 42 has been modified so that it can have its time driven by NOS Engine (which also drives hardware simulator and flight software time as well). To configure 42 to use NOS Engine driven time, the `Inp_Sim.txt` and `Inp_NOS3.txt` files are modified as follows. In `Inp_Sim.txt` change the "Time Mode" line to have the value "NOS3". In `Inp_NOS3.txt` set the "NOS3 Time Connection String" line to have the connection string for contacting the NOS Engine Standalone Server and set the "Sim Time Bus" line to the NOS Engine bus name to use to retrieve time from.
 
 ## Data Available from 42
 
-The following data is currently written by 42 to the TCP/IP socket and can be used as environmental data for data providers: date/time, spacecraft in eclipse/sunlight, spacecraft position in the inertial world frame, direction cosine matrix for conversion from inertial world frame to rotating world frame, spacecraft position in the rotating world frame, spacecraft velocity in the inertial world frame, direction cosine matrix for conversion from spacecraft inertial frame to spacecraft body frame, spacecraft angular velocity, quaternion for conversion from spacecraft inertial frame to spacecraft body frame, vector from spacecraft to sun in the inertial world frame, magnetic field vector at the spacecraft in the inertial world frame, and spacecraft angular momentum.  In addition, data from various sensors in 42 can be written by 42 to the TCP/IP socket for use as environmental data for data providers.
+The following data is currently written by 42 to the TCP/IP socket and can be used as environmental data for data providers: 
+- date/time
+- spacecraft in eclipse/sunlight
+- spacecraft position in the inertial world frame
+- direction cosine matrix for conversion from inertial world frame to rotating world frame
+- spacecraft position in the rotating world frame
+- spacecraft velocity in the inertial world frame
+- direction cosine matrix for conversion from spacecraft inertial frame to spacecraft body frame
+- spacecraft angular velocity
+- quaternion for conversion from spacecraft inertial frame to spacecraft body frame
+- vector from spacecraft to sun in the inertial world frame
+- magnetic field vector at the spacecraft in the inertial world frame
+- spacecraft angular momentum
+
+In addition, data from various sensors in 42 can be written by 42 to the TCP/IP socket for use as environmental data for data providers.
