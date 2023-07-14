@@ -6,19 +6,23 @@ On the host computer:
 1.  Install [Oracle VirtualBox v6.1+](https://www.virtualbox.org)
 2.  Install [Vagrant v2.2+](https://www.vagrantup.com)
 3.  Install [Git 1.8+](https://git-scm.com/downloads)
-4.  Clone the repository `git clone https://github.com/nasa/nos3.git`
-5.  `cd nos3`
-6.  `git checkout dev`
-7.  Clone the submodules with `git submodule init` and `git submodule update`
-8.  Run `vagrant up` and wait to return to a prompt
+
+### Clone
+1.  Open a terminal and navigate to the desired location for the repository 
+2.  Clone the repository in the terminal using `git clone https://github.com/nasa/nos3.git` 
+3.  `cd nos3`
+4.  `git checkout dev`
+5.  Clone the submodules with `git submodule init` and `git submodule update`
+### Provision 
+1.  Run `vagrant up` and wait to return to a prompt
     * This can take anywhere from a few minutes to hours depending on internet speeds and host PC specs
     * **Important:** Internet access is **required** when installing
     * The VM may reboot multiple times in order to finish installing packages for you automatically, so wait for that prompt!
     * **Sometimes ansible does not seem to install and there is an error like "Could not get lock /var/lib/apt/lists/lock".  If this happens, run `vagrant provision` to install ansible and provision.**
-9.  Vagrant will automatically load the virtual machine to Virtual Box, and it will be ready for use
-10. Login to the **_nos3_** user using the password **_nos3123!_** and get to work!  (If needed, the **_vagrant_** user has password **_vagrant_**)
+2.  Vagrant will automatically load the virtual machine to Virtual Box, and it will be ready for use
+3. Login to the **_nos3_** user using the password **_nos3123!_** and get to work!  (If needed, the **_vagrant_** user has password **_vagrant_**)
 
-![NOS3 Desktop](https://raw.githubusercontent.com/wiki/nasa/nos3/img/NOS3-Desktop.png)
+![image](https://github.com/nasa/nos3/assets/83376574/ace1f6d0-78b3-4e07-b7b7-46d3c9d7ea68)
 
 ## Building NOS3
 
@@ -44,7 +48,7 @@ In the NOS3 VM:
 
 1.  In a terminal, navigate to the nos3 shared folder (created by Vagrant at `/home/nos3/Desktop/github-nos3` or created by you using the instructions above)
 2.  Run `make launch` in the nos3 directory from the terminal
-![NOS3 Running](https://raw.githubusercontent.com/wiki/nasa/nos3/img/NOS3-Running.png)
+![image](https://github.com/nasa/nos3/assets/83376574/01196e66-1e57-47fe-b0e0-26f31fe84990)
 3.  To exit the simulation, run `make stop` in the nos3 directory from the terminal
 4.  To rebuild NOS3 from the repository baseline, first run `make clean` and then run `make`
 
@@ -79,3 +83,6 @@ COSMOS may command cFS to send telemetry back to COSMOS by:
     6.  Application telemetry fields which are stale are displayed in fuscia
 ![COSMOS Packet Viewer, CFE_EVS_PACKET](https://raw.githubusercontent.com/wiki/nasa/nos3/img/COSMOS-PacketViewer.png)
 
+### Reset 
+1. To exit the simulation, run make stop in the nos3 directory from the terminal  
+2. To build NOS3 from the repository baseline, first run make clean and then run make launch  
